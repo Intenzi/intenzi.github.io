@@ -96,3 +96,36 @@ body {
 .hide {
 	display: none;
 }
+
+.blogrow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: min(75ch, 95%);
+	max-width: 85vw;
+	height: 48px;
+	padding: 0 14px;
+	margin: 14px auto 0;
+	border-radius: 0.45rem;
+	background-color: rgba(28, 27, 27, 0.6);
+	border: 1px solid rgba(160, 160, 192, 0.9);
+	color: #f8f8f8;
+	font-size: 16px;
+	text-decoration: none;
+	box-sizing: border-box;
+	transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+.blogrow:hover {
+	background: rgba(40, 39, 48, 0.86);
+	border-color: rgba(160, 160, 192, 0.75);
+	transform: translateY(-2px);
+}
+
+.blogrow .addr {
+	color: rgba(248, 248, 248, 0.62);
+}
+
+.blogrow:hover .addr {
+	color: #f8f8f8;
+}
