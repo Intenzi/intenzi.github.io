@@ -1,6 +1,7 @@
 ---
 import BlogShell from '../../layouts/BlogShell.astro';
 import { getPublishedPosts } from '../../lib/posts';
+import Desk from '../../components/Desk.astro';
 
 const posts = await getPublishedPosts();
 const hasPosts = posts.length > 0;
@@ -24,10 +25,7 @@ const formatDate = (date: Date) => date.toISOString().slice(0, 10);
   ogDescription="Notes on bots, games, and running a hand-built static site."
 >
   <header class="strip">
-    <a class="brand" href="/">
-      <span class="mark" aria-hidden="true">i.</span>
-      <b>intenzi</b>
-    </a>
+    <Desk />
     <nav class="nav" aria-label="Primary">
       <a href="/blog/" aria-current="page">blog</a>
     </nav>
