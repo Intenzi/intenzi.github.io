@@ -1,0 +1,114 @@
+<div class="desk-wrap">
+  <div class="desk" id="desk">
+    <svg viewBox="0 0 560 384" shape-rendering="crispEdges" role="group" aria-label="a pixel desk at night with a monitor, a hanging bulb and a sleeping cat">
+      <defs>
+        <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+          <stop id="glowA" offset="0" stop-color="#9fb4e8" stop-opacity=".28"/>
+          <stop id="glowB" offset=".5" stop-color="#9fb4e8" stop-opacity=".07"/>
+          <stop id="glowC" offset="1" stop-color="#9fb4e8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="419" cy="102" rx="145" ry="135" fill="url(#lampGlow)"/>
+      <rect x="418" y="0" width="2" height="70" fill="#1c2230"/>
+      <rect x="412" y="70" width="14" height="6" fill="#2a3142"/>
+      <g id="bulbBtn" class="bulbBtn" role="button" tabindex="0" aria-label="change lamp colour">
+        <circle cx="419" cy="102" r="46" fill="transparent"/>
+        <circle id="bulb" cx="419" cy="102" r="28" fill="#9fb4e8"/>
+        <rect x="410" y="95" width="18" height="4" fill="#0a0c14" opacity=".35"/>
+      </g>
+      <rect x="128" y="150" width="212" height="150" fill="#12141c"/>
+      <rect x="136" y="158" width="196" height="122" fill="#0b0e15"/>
+      <rect x="140" y="162" width="188" height="114" fill="#101724"/>
+      <text x="234" y="226" text-anchor="middle" font-family="'Press Start 2P',monospace" font-size="22" fill="#c8d3f5" opacity=".9">intenzi</text>
+      <rect x="208" y="300" width="52" height="10" fill="#151a24"/>
+      <rect x="360" y="272" width="96" height="28" fill="#13161e"/>
+      <rect x="372" y="260" width="34" height="12" fill="#1a1f2b"/>
+      <rect x="472" y="268" width="10" height="32" fill="#1a1f2b"/>
+      <rect x="24" y="304" width="512" height="10" fill="#0d1018"/>
+      <rect x="56" y="314" width="10" height="60" fill="#0b0e15"/>
+      <rect x="494" y="314" width="10" height="60" fill="#0b0e15"/>
+      <g fill="#05060a">
+        <ellipse cx="86" cy="278" rx="52" ry="26"/>
+        <circle cx="128" cy="258" r="20"/>
+        <polygon points="112,246 118,228 128,242"/>
+        <polygon points="132,242 142,228 146,246"/>
+      </g>
+      <path class="tail" d="M38 292 Q14 292 12 268 Q11 244 28 238 Q42 235 46 248 Q35 250 31 258 Q28 272 38 280 Z" fill="#05060a"/>
+    </svg>
+  </div>
+  <span class="lamp-lbl">lamp · <b id="lamp-name">moonlight</b></span>
+</div>
+
+<style is:global>
+  .desk-wrap{display:flex;flex-direction:column;gap:7px}
+  .desk{width:252px;max-width:62vw;line-height:0;background:none;border:0;border-radius:0;overflow:visible}
+  .desk svg{display:block;width:100%;height:auto}
+  .bulbBtn{cursor:pointer}
+  .bulbBtn:focus-visible{outline:2px solid #c8d3f5;outline-offset:4px}
+  #bulb{transition:fill .35s ease}
+  #glowA,#glowB,#glowC{transition:stop-color .35s ease}
+  .lamp-lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--dim)}
+  .lamp-lbl b{font-weight:400;color:var(--ink)}
+  .tail{transform-origin:38px 288px;transform-box:view-box}
+  @media (max-width:760px){
+    .desk{width:190px}
+  }
+  @media (max-width:640px){
+    .desk{width:168px}
+  }
+</style>
+
+<script>
+(function(){
+  var bulb = document.getElementById('bulb');
+  var btn = document.getElementById('bulbBtn');
+  var nameEl = document.getElementById('lamp-name');
+  var stops = [document.getElementById('glowA'), document.getElementById('glowB'), document.getElementById('glowC')];
+  if(!bulb || !btn || !nameEl) return;
+  var scenes = [
+    {name:'itachi', colour:'#c04a5e', glow:'#c04a5e'},
+    {name:'golden honey', colour:'#e3a94f', glow:'#e3a94f'},
+    {name:'moonlight', colour:'#9fb4e8', glow:'#9fb4e8'},
+    {name:'daylight', colour:'#f2ead6', glow:'#f2ead6'}
+  ];
+  var i = 2;
+  function paint(){
+    var s = scenes[i];
+    bulb.setAttribute('fill', s.colour);
+    for(var k=0;k<stops.length;k++){
+      if(stops[k]) stops[k].setAttribute('stop-color', s.glow);
+    }
+    nameEl.textContent = s.name;
+    btn.setAttribute('aria-label', 'change lamp colour. current: ' + s.name);
+  }
+  function next(){ i = (i + 1) % scenes.length; paint(); }
+  btn.addEventListener('click', next);
+  btn.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Enter' || e.key === 'Spacebar'){ e.preventDefault(); next(); }
+  });
+  paint();
+
+  var tail = document.querySelector('.tail');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function wag(){
+    if(!tail || calm || !tail.animate) return;
+    tail.animate([
+      {transform:'rotate(0deg)'},
+      {transform:'rotate(24deg)'},
+      {transform:'rotate(-4deg)'},
+      {transform:'rotate(18deg)'},
+      {transform:'rotate(0deg)'}
+    ], {duration:900, easing:'ease-in-out'});
+  }
+  var first = true;
+  function scheduleWag(){
+    setTimeout(function(){
+      first = false;
+      wag();
+      if(Math.random() < .3) setTimeout(wag, 380);
+      scheduleWag();
+    }, (first ? 1800 : 5000 + Math.random() * 9000));
+  }
+  if(!calm) scheduleWag();
+})();
+</script>
