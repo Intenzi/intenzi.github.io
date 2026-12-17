@@ -26,6 +26,8 @@ tags: [notes, dev]
 Post body goes here.
 ```
 
+If you delete a post locally, also clear the content store (`rm -rf node_modules/.astro`) or the old page can linger in your local `dist/`; CI always builds fresh.
+
 Fields: `title` and `description` are required. `date` is required. `tags` defaults to an empty list. `draft` defaults to `false`; set `draft: true` to hide a post from the blog, RSS feed and build.
 
 ## Deploy

@@ -32,7 +32,7 @@ const singlePager = Boolean(older) !== Boolean(newer);
   description={post.description}
   path={path}
   type="article"
-  ogTitle={post.title}
+  ogTitle={`${post.title} · intenzi.dev`}
 >
   <div id="progress" aria-hidden="true"></div>
 
@@ -40,8 +40,6 @@ const singlePager = Boolean(older) !== Boolean(newer);
     <Desk />
     <nav class="nav" aria-label="Primary">
       <a href="/blog/" aria-current="page">blog</a>
-      <a href="/">projects</a>
-      <a href="/">about</a>
     </nav>
   </header>
 
